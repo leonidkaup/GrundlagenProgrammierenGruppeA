@@ -74,11 +74,11 @@ def search_movies_by_actor():
                 print("Please enter at least one actor name.")
                 continue
 
-            actors = [
-                actor.strip()
-                for actor in actor_names.split(",")
-                if actor.strip()
-            ]
+            actors = []
+            for actor_name in actor_names.split(","):
+                actor_name = actor_name.strip()
+                if actor_name:
+                    actors.append(actor_name)
 
             films = get_all_persisted_films()
             results = search_by_actors(films, actors)
@@ -123,7 +123,8 @@ def search_movies_by_title():
 def sort_movies_by_rating():
     try:
         films = get_all_persisted_films()
-        _print_search_results(sort_list_by_rating(films))
+        result = sort_list_by_rating(films)
+        _print_search_results(result)
     except json.JSONDecodeError:
         print("Sorting failed: The saved film list is not valid JSON.")
     except KeyError:
@@ -140,7 +141,8 @@ def show_top_movies():
         if top_number is None:
             return
         films = get_all_persisted_films()
-        _print_search_results(top_films(films, top_number))
+        result = top_films(films, top_number)
+        _print_search_results(result)
     except json.JSONDecodeError:
         print("Could not get top-rated movies: The saved film list is not valid JSON.")
     except KeyError:
@@ -157,7 +159,8 @@ def show_flop_movies():
         if flop_number is None:
             return
         films = get_all_persisted_films()
-        _print_search_results(flop_films(films, flop_number))
+        result = flop_films(films, flop_number)
+        _print_search_results(result)
     except json.JSONDecodeError:
         print("Could not get lowest-rated movies: The saved film list is not valid JSON.")
     except KeyError:
@@ -171,7 +174,8 @@ def show_flop_movies():
 def show_unrated_movies():
     try:
         films = get_all_persisted_films()
-        _print_search_results(unrated_films(films))
+        result = unrated_films(films)
+        _print_search_results(result)
     except json.JSONDecodeError:
         print("Could not get unrated movies: The saved film list is not valid JSON.")
     except KeyError:
