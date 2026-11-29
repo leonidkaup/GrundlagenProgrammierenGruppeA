@@ -26,8 +26,8 @@ def search_by_actors(filmlist, actors):
     return result
 
 #Leonid Kaup
-def sort_list_by_rating(filmlist):
-    sortedList= sorted(filmlist, key=rating, reverse=True)
+def sort_list_by_rating(filmlist): 
+    sortedList=sorted(filmlist, key=rating, reverse=True)
     return sortedList
 
 #Leonid Kaup
@@ -46,8 +46,6 @@ def flop_films(filmlist, flop_number):
     sorted_list = sort_list_by_rating(filmlist)
     if flop_number > len(sorted_list):
         flop_number = len(sorted_list)
-    if flop_number <= 0:
-        return []
     return sorted_list[-flop_number:]
 
 #Leonid Kaup
@@ -59,6 +57,7 @@ def unrated_films(filmlist):
     return result
 
 #Leonid Kaup
+# used by top and flop
 def _read_result_count(prompt):
     while True:
         count_text = input(

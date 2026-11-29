@@ -13,7 +13,7 @@ def get_all_persisted_films():
 
 #Leonid Kaup / Léon Albert
 # get films from a json file in general
-def get_films_from_json(file):
+def get_films_from_json(file):                                                      
     if not file.exists():
         return []
     with file.open("r", encoding="utf-8") as file:

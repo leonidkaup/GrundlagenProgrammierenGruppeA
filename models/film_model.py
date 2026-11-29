@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import Any
 from utils.helper import validate_date, validate_list
 
-
+#Léon Albert
 @dataclass
 class Film:
     title: str
@@ -24,6 +24,7 @@ class Film:
             "watchdate": self.watch_date,
         }
 
+    #Leonid Kaup
     # validation for conversions from dict to Film
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Film":

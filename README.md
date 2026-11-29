@@ -60,8 +60,40 @@ Here is an example of title validation:
 **Class method:** A class method (`@classmethod`) belongs to the `Film` class rather than to one specific film object. It receives the class as `cls`(construction plan). We use `from_dict` to validate a dictionary and create a `Film` object from it, without needing an existing film object.
 
 ### Error Handling
-error handling on service level not persistance level
+The service functions handle errors when something goes wrong during an action. They show a clear message instead of an unexplained Python error.
+
+For example:
+- When an imported file is not valid JSON, `import_file()` tells the user and shows the line and column where the problem was found.
+- When a film has invalid data, `import_file()` reports that the film data is invalid.
+- When a search cannot read the saved film list, the search service tells the user that the saved data is not valid JSON.
+
+These messages help the user understand what failed and how to fix it.
+
 ### File Processing
+
+The application saves the film collection in `storage/films.json`. It reads and writes this file by design for each action the user does, so that the films are still available when the application is started again.
+
+To read JSON, `get_films_from_json()` opens the file and uses `json.load()`. This turns the JSON data into Python data, such as a list of film dictionaries:
+
+```python
+with file.open("r", encoding="utf-8") as file:
+    films = json.load(file)
+```
+
+To save films, `store_films()` opens the file in write mode and uses `json.dump()` to write the Python data as JSON:
+
+```python
+with FILMS_FILE.open("w", encoding="utf-8") as file:
+    json.dump(films, file, indent=2, ensure_ascii=False)
+```
+
+We wrote `append_and_store_films()` ourselves. It reads the films already saved, adds the new film to the list, and saves the updated list:
+
+```python
+persisted_films = get_all_persisted_films()
+persisted_films.append(films)
+store_films(persisted_films)
+```
 
 ## Team & Contributions
 
@@ -105,13 +137,28 @@ A default set of data is already delivered under `storage/films.json`. It gets i
 
 ```text
 project/
+├── .github/
+├── docs/
+├── models/
+├── services/
+├── storage/
+├── user-stories/
+├── utils/
+├── search_filter_service_test.py
+├── image.png
+├── invalid_import.json
 ├── main.py
 ├── README.md
-├── models/
-│   ├── ...
-│   └── ...
-├── services/
-│   └── ...
-└── storage/
-    └── ...
+├── requirements.txt
+└── valid_import.json
 ```
+
+- `.github/`: GitHub issue templates.
+- `docs/`: Diagrams and other project documentation.
+- `models/`: The film data model and its validation.
+- `services/`: Film operations, search, import/export, and menu actions.
+- `storage/`: The saved film data and code for reading and writing it.
+- `user-stories/`: The project's user stories in different formats.
+- `utils/`: Shared helper functions, such as validation and sorting.
+
+At the project root, `main.py` starts the application, `search_filter_service_test.py` contains tests, and `requirements.txt` lists the external packages. The two import JSON files are sample files.
