@@ -1,0 +1,119 @@
+[
+  {
+    "dateOfRelease": "29.05.1954",
+    "genre": "Crime",
+    "rating": 9,
+    "description": "A suspenseful tale about secrets, criminal choices, and their consequences starring Ray Milland and Grace Kelly.",
+    "actors": [
+      "Ray Milland",
+      "Grace Kelly"
+    ],
+    "watchdate": "22.09.2022"
+  },
+  {
+    "title": "Amores perros",
+    "dateOfRelease": "31.02.2020",
+    "genre": "Drama",
+    "rating": 10,
+    "description": "A character-driven drama featuring Emilio Echevarría and Gael García Bernal, exploring difficult decisions and their consequences.",
+    "actors": [
+      "Emilio Echevarría",
+      "Gael García Bernal"
+    ],
+    "watchdate": "01.01.2024"
+  },
+  {
+    "title": "The Gold Rush",
+    "dateOfRelease": "13.07.1925",
+    "genre": "Adventure",
+    "rating": "excellent",
+    "description": "A sweeping adventure in which new encounters change everything, featuring Charles Chaplin and Mack Swain.",
+    "actors": [
+      "Charles Chaplin",
+      "Mack Swain"
+    ],
+    "watchdate": "17.05.2026"
+  },
+  {
+    "title": "Star Wars: Episode V - The Empire Strikes Back",
+    "dateOfRelease": "20.06.1980",
+    "genre": "Action",
+    "rating": null,
+    "description": "The Rebel Alliance struggles as Luke Skywalker trains to confront Darth Vader.",
+    "actors": [
+      "Mark Hamill",
+      "Harrison Ford"
+    ],
+    "watchdate": ""
+  },
+  {
+    "title": "Fight Club",
+    "dateOfRelease": "15.10.1999",
+    "genre": "Drama",
+    "rating": null,
+    "description": "An unhappy office worker enters a secret world of underground fighting.",
+    "actors": [
+      "Brad Pitt",
+      "Edward Norton"
+    ],
+    "watchdate": ""
+  },
+  {
+    "title": "Hacksaw Ridge",
+    "dateOfRelease": "04.11.2016",
+    "genre": "Biography",
+    "rating": 8,
+    "description": "A conscientious objector serves as a medic during a brutal battle.",
+    "actors": "Not a list",
+    "watchdate": "07.04.2022"
+  },
+  {
+    "title": "The Godfather: Part II",
+    "dateOfRelease": "18.12.1974",
+    "genre": "Crime",
+    "rating": 99,
+    "description": "The Corleone family grows in power while its past casts a long shadow.",
+    "actors": [
+      "Al Pacino",
+      "Robert De Niro"
+    ],
+    "watchdate": "28.08.2021"
+  },
+  {
+    "title": "Trainspotting",
+    "dateOfRelease": "09.08.1996",
+    "genre": "Drama",
+    "rating": 9,
+    "description": "Friends in Edinburgh struggle with addiction and difficult choices.",
+    "actors": [
+      "Ewan McGregor",
+      "Ewen Bremner"
+    ],
+    "watchdate": "not-a-date"
+  },
+  {
+    "title": "Beauty and the Beast",
+    "dateOfRelease": "22.11.1991",
+    "genre": "Animation",
+    "rating": null,
+    "description": "A young woman discovers kindness behind a frightening appearance.",
+    "actors": [
+      "Paige O'Hara",
+      "Robby Benson"
+    ],
+    "watchdate": ""
+  },
+  {
+    "title": "The Green Mile",
+    "dateOfRelease": "10.12.1999",
+    "genre": "Crime",
+    "rating": 8,
+    "description": "A prison guard witnesses events that challenge his understanding of justice.",
+    "actors": [
+      "Tom Hanks",
+      "Michael Clarke Duncan"
+    ],
+    "watchdate": "08.06.2026",
+    "unexpectedField": true
+  }
+]
