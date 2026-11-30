@@ -42,8 +42,8 @@ def store_films(films):
 def json_exists():
     if not FILMS_FILE.is_file():
         print(
-            "JSON does not exist - either import a json-file "
-            "or create a new film"
+            "\nNo film collection was found yet.\n"
+            "You can add your first film or import a collection from a JSON file."
         )
         return False
 
@@ -56,6 +56,5 @@ def json_exists():
     except (json.JSONDecodeError, KeyError, TypeError):
         print("The persistant JSON data structure does not match the Film model or is corrupted. Please delete the current file to reset it, or fix it manually. If you delete it your data will be lost.")
         exit()
-
-    print("JSON exists")
+        
     return True

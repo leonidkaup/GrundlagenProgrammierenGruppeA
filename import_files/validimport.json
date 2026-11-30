@@ -1,0 +1,242 @@
+[
+  {
+    "title": "There Will Be Blood",
+    "dateOfRelease": "25.01.2008",
+    "genre": "Drama",
+    "rating": 9,
+    "description": "A driven oil prospector’s ambition tears through his relationships.",
+    "actors": [
+      "Daniel Day-Lewis",
+      "Paul Dano"
+    ],
+    "watchdate": "04.12.2024"
+  },
+  {
+    "title": "Judgment at Nuremberg",
+    "dateOfRelease": "18.12.1961",
+    "genre": "Drama",
+    "rating": 7,
+    "description": "A dramatic story of human struggles and unexpected turning points featuring Spencer Tracy and Burt Lancaster.",
+    "actors": [
+      "Spencer Tracy",
+      "Burt Lancaster"
+    ],
+    "watchdate": "19.11.2025"
+  },
+  {
+    "title": "Batman Begins",
+    "dateOfRelease": "15.06.2005",
+    "genre": "Action",
+    "rating": 6,
+    "description": "A young man returns to Gotham to confront crime and fear.",
+    "actors": [
+      "Christian Bale",
+      "Michael Caine"
+    ],
+    "watchdate": "16.09.2021"
+  },
+  {
+    "title": "Interstellar",
+    "dateOfRelease": "07.11.2014",
+    "genre": "Adventure",
+    "rating": 10,
+    "description": "Explorers travel beyond Earth in search of a future for humanity.",
+    "actors": [
+      "Matthew McConaughey",
+      "Anne Hathaway"
+    ],
+    "watchdate": "11.10.2026"
+  },
+  {
+    "title": "Indiana Jones and the Raiders of the Lost Ark",
+    "dateOfRelease": "12.06.1981",
+    "genre": "Action",
+    "rating": 8,
+    "description": "An adventurous archaeologist races to recover an ancient relic.",
+    "actors": [
+      "Harrison Ford",
+      "Karen Allen"
+    ],
+    "watchdate": "13.01.2025"
+  },
+  {
+    "title": "The Usual Suspects",
+    "dateOfRelease": "16.08.1995",
+    "genre": "Crime",
+    "rating": null,
+    "description": "A survivor recounts a mysterious crime with a tangled web of suspects.",
+    "actors": [
+      "Kevin Spacey",
+      "Gabriel Byrne"
+    ],
+    "watchdate": ""
+  },
+  {
+    "title": "Good Will Hunting",
+    "dateOfRelease": "09.01.1998",
+    "genre": "Drama",
+    "rating": 10,
+    "description": "A brilliant young man confronts his past with help from a therapist.",
+    "actors": [
+      "Robin Williams",
+      "Matt Damon"
+    ],
+    "watchdate": "14.02.2021"
+  },
+  {
+    "title": "Alien",
+    "dateOfRelease": "22.06.1979",
+    "genre": "Horror",
+    "rating": null,
+    "description": "A spaceship crew encounters a terrifying life-form far from Earth.",
+    "actors": [
+      "Sigourney Weaver",
+      "Tom Skerritt"
+    ],
+    "watchdate": ""
+  },
+  {
+    "title": "The Elephant Man",
+    "dateOfRelease": "10.10.1980",
+    "genre": "Biography",
+    "rating": 10,
+    "description": "A doctor befriends a severely mistreated man in Victorian London.",
+    "actors": [
+      "Anthony Hopkins",
+      "John Hurt"
+    ],
+    "watchdate": "22.10.2025"
+  },
+  {
+    "title": "Modern Times",
+    "dateOfRelease": "25.02.1936",
+    "genre": "Comedy",
+    "rating": 9,
+    "description": "A factory worker struggles to keep up with the demands of industrial life.",
+    "actors": [
+      "Charles Chaplin",
+      "Paulette Goddard"
+    ],
+    "watchdate": "04.06.2022"
+  },
+  {
+    "title": "Platoon",
+    "dateOfRelease": "06.02.1987",
+    "genre": "Drama",
+    "rating": 8,
+    "description": "A young soldier confronts the chaos and moral conflict of war.",
+    "actors": [
+      "Charlie Sheen",
+      "Tom Berenger"
+    ],
+    "watchdate": "17.09.2021"
+  },
+  {
+    "title": "Braveheart",
+    "dateOfRelease": "24.05.1995",
+    "genre": "Biography",
+    "rating": 9,
+    "description": "A Scottish warrior leads a rebellion against English rule.",
+    "actors": [
+      "Mel Gibson",
+      "Sophie Marceau"
+    ],
+    "watchdate": "21.10.2021"
+  },
+  {
+    "title": "Joker",
+    "dateOfRelease": "04.10.2019",
+    "genre": "Crime",
+    "rating": null,
+    "description": "A troubled loner’s downward spiral shakes Gotham City.",
+    "actors": [
+      "Joaquin Phoenix",
+      "Robert De Niro"
+    ],
+    "watchdate": ""
+  },
+  {
+    "title": "Avengers: Endgame",
+    "dateOfRelease": "26.04.2019",
+    "genre": "Action",
+    "rating": 7,
+    "description": "Surviving heroes attempt to reverse a universe-changing catastrophe.",
+    "actors": [
+      "Robert Downey Jr.",
+      "Chris Evans"
+    ],
+    "watchdate": "24.07.2026"
+  },
+  {
+    "title": "Pulp Fiction",
+    "dateOfRelease": "14.10.1994",
+    "genre": "Crime",
+    "rating": null,
+    "description": "Several interconnected stories unfold in the Los Angeles criminal underworld.",
+    "actors": [
+      "John Travolta",
+      "Uma Thurman"
+    ],
+    "watchdate": ""
+  },
+  {
+    "title": "Hamilton",
+    "dateOfRelease": "03.07.2020",
+    "genre": "Biography",
+    "rating": 9,
+    "description": "A biographical story about an extraordinary life and the choices that shaped it, featuring Lin-Manuel Miranda and Phillipa Soo.",
+    "actors": [
+      "Lin-Manuel Miranda",
+      "Phillipa Soo"
+    ],
+    "watchdate": "29.05.2021"
+  },
+  {
+    "title": "Singin' in the Rain",
+    "dateOfRelease": "11.04.1952",
+    "genre": "Comedy",
+    "rating": 7,
+    "description": "Movie stars struggle through Hollywood’s transition to sound films.",
+    "actors": [
+      "Gene Kelly",
+      "Donald O'Connor"
+    ],
+    "watchdate": "24.10.2026"
+  },
+  {
+    "title": "Sherlock Jr.",
+    "dateOfRelease": "11.05.1924",
+    "genre": "Action",
+    "rating": null,
+    "description": "A fast-moving action story featuring Buster Keaton and Kathryn McGuire, with dangerous choices and high stakes.",
+    "actors": [
+      "Buster Keaton",
+      "Kathryn McGuire"
+    ],
+    "watchdate": ""
+  },
+  {
+    "title": "Into the Wild",
+    "dateOfRelease": "19.10.2007",
+    "genre": "Adventure",
+    "rating": 8,
+    "description": "A young traveler leaves conventional life to seek independence.",
+    "actors": [
+      "Emile Hirsch",
+      "Vince Vaughn"
+    ],
+    "watchdate": "19.05.2023"
+  },
+  {
+    "title": "Rebecca",
+    "dateOfRelease": "12.04.1940",
+    "genre": "Drama",
+    "rating": 8,
+    "description": "A character-driven drama featuring Laurence Olivier and Joan Fontaine, exploring difficult decisions and their consequences.",
+    "actors": [
+      "Laurence Olivier",
+      "Joan Fontaine"
+    ],
+    "watchdate": "26.12.2023"
+  }
+]

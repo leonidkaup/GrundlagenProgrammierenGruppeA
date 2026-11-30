@@ -12,7 +12,7 @@ This Python console application provides an easy way to manage a list of movies 
 
 
 ## Organisation of User Stories
-We have created and organized our user stories as GitHub Issues and added a dedicated label and a uniform template to use GitHub as our centralized project organization platform.
+We have created and organized our user stories as GitHub Issues and added a dedicated label and a uniform template to use GitHub as our centralized project organization platform. In addition it helped us also to track the progress of each Story.
 
 ### Labels
 In addition to the "User Story" label, we created a "Setup Init" label to identify and assign work that differs from the user stories:
@@ -20,6 +20,14 @@ In addition to the "User Story" label, we created a "Setup Init" label to identi
 
 ### Template
 Our user story template follows the pattern "As a …, I want to …, so that …" and includes clearly defined acceptance criteria.
+
+### Acceptance Criteria
+GitLab issues let us list acceptance criteria as checkboxes and tick them off as each requirement is completed.
+![alt text](image-1.png)
+
+### Pull Requests and Issues
+When a pull request is linked to an issue, the link appears on the issue page. If the pull request includes a closing reference such as `Closes #13`, GitHub automatically closes the issue when the pull request is merged.
+
 
 ### User Stories 
 #### [Filter and Sort Movies](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/13)
@@ -39,12 +47,13 @@ Our user story template follows the pattern "As a …, I want to …, so that �
 #### [Persist the Current Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/6)
 Explenation:
 #### [Import a Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/5)
-Explenation: 
+Explenation: Importing lists from friends or the internet allows users to add movies without entering every title manually and helps build a comprehensive movie library.
+You can test the import feature and its validation using the provided `valid_import.json` and `invalid_import.json` files. One contains valid film data; the other contains invalid data.
 #### [Movie List Gets Imported](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/4)
-Explanation: Importing lists from friends or the internet allows users to add movies without entering every title manually and helps build a comprehensive movie library.
+Explanation:
 ## Implementation Documentation
 ### Data Model and Film Object
-For our film data, we chose to create a `Film` class, even though object oriented programming was not required. Each film has a title, release date, genre, rating, description, actors, and watch date. This helps us keep the film data in a clear format and check that it is valid.
+We created a `Film` class to represent each film. It stores the title, release date, genre, rating, description, actors, and watch date. The class keeps the data organized and helps check that each film is valid.
 ### Data Validation
 When importing films, the `Film.from_dict` class method checks each film dictionary before it is added to the film list. It checks that the dictionary(json is a list of dicts) has the expected attribute names and that each value has the correct type and format. It also checks whether empty or `null` values are allowed. The method returns a `Film` object when the data is valid.
 
@@ -95,7 +104,12 @@ persisted_films.append(films)
 store_films(persisted_films)
 ```
 
-## Team & Contributions
+## Team & Contribution
+### Branches
+We used separate branches to develop our user stories and keep each feature's work organized.
+
+### Pull Requests
+We used pull requests to review and approve each others code before merging it into the main branch. Referencing GitLab issues in pull requests also helped us track their progress.
 
 
 ## Installation
