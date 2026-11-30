@@ -19,6 +19,7 @@ At startup, the app displays the available commands. Enter a command at the main
 
 Link to User Story: [Filter and Sort Movies](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/13)
 ### Rate a Movie
+- **What it does:**: As a user, I should not only be able to print my entire movie list, as this can become difficult to navigate when it contains many entries. Filtering and sorting help me identify the highest and lowest rated movies or find a specific movie when deciding whether to recommend it to a friend.
 - **How to access it:** Enter **`rate_film`**, select a movie, then provide its rating and watch date.
 
 Link to User Story: [Rate a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/12)
@@ -27,10 +28,12 @@ Link to User Story: [Rate a Movie](https://github.com/leonidkaup/GrundlagenProgr
 
 Link to User Story: [Read a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/11)
 ### Update a Movie
+- **What it does:**: Movie data is not always correct the first time: a title can contain a typo, the release date can be wrong, or I want to add more actors or a better description. Instead of deleting the movie and entering everything again, I can change only the fields I need. The current values are shown in brackets and can be kept by pressing Enter. A preview before saving makes sure that no data is changed by accident.
 - **How to access it:** Enter **`update_film`**, select a movie, change its details, and confirm the update.
 
 Link to User Story: [Update a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/10)
 ### Delete a Movie
+- **What it does:**: Over time my list can contain movies that are no longer relevant, for example duplicates, wrongly imported entries or movies I am no longer interested in. Deleting them keeps the list clear and the search and filter results meaningful. Because a deleted movie cannot be restored, the application asks for confirmation before removing it.
 - **How to access it:** Enter **`delete_film`**, select a movie, and confirm its deletion.
 
 Link to User Story: [Delete a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/9)
@@ -66,10 +69,6 @@ In addition to the "User Story" label, we created a "Setup Init" label to identi
 
 #### Template
 Our user story template follows the pattern "As a …, I want to …, so that …" and includes clearly defined acceptance criteria.
-
-#### Acceptance Criteria
-GitLab issues let us list acceptance criteria as checkboxes and tick them off as each requirement is completed.
-![alt text](image-1.png)
 
 #### Pull Requests and Issues
 When a pull request is linked to an issue, the link appears on the issue page. If the pull request includes a closing reference such as `Closes #13`, GitHub automatically closes the issue when the pull request is merged.
