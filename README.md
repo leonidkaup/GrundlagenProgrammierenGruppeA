@@ -13,50 +13,47 @@ This Python console application provides an easy way to manage a list of movies 
 ## Functionalities / User Stories
 At startup, the app displays the available commands. Enter a command at the main prompt to open that feature. Type `help` to display the command list again.
 
-#### *Filter and Sort Movies*
-**What it does:** Search for movies by title or actor, sort the collection by rating, display a chosen number of top- or lowest-rated movies, or view unrated movies.
-
-**How to access it:** Enter `search_filter_sort_movie` at the main prompt.
+### Filter and Sort Movies
+- **What it does:** Search for movies by title or actor, sort the collection by rating, display a chosen number of top- or lowest-rated movies, or view unrated movies.
+- **How to access it:** Enter **`search_filter_sort_movie`** at the main prompt.
 
 Link to User Story: [Filter and Sort Movies](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/13)
-#### *Rate a Movie*
-**How to access it:** Enter `rate_film`, select a movie, then provide its rating and watch date.
+### Rate a Movie
+- **How to access it:** Enter **`rate_film`**, select a movie, then provide its rating and watch date.
 
 Link to User Story: [Rate a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/12)
-#### *Read a Movie*
-**How to access it:** Enter `search_filter_sort_movie` and search by title or actor. A separate command to list all movies is not available yet.
+### Read a Movie
+- **How to access it:** Enter **`search_filter_sort_movie`** and search by title or actor. A separate command to list all movies is not available yet.
 
 Link to User Story: [Read a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/11)
-#### *Update a Movie*
-**How to access it:** Enter `update_film`, select a movie, change its details, and confirm the update.
+### Update a Movie
+- **How to access it:** Enter **`update_film`**, select a movie, change its details, and confirm the update.
 
 Link to User Story: [Update a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/10)
-#### *Delete a Movie*
-**How to access it:** Enter `delete_film`, select a movie, and confirm its deletion.
+### Delete a Movie
+- **How to access it:** Enter **`delete_film`**, select a movie, and confirm its deletion.
 
 Link to User Story: [Delete a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/9)
-#### *Create a Movie*
-**How to access it:** Enter `new_film` and follow the prompts to add a movie.
+### Create a Movie
+- **How to access it:** Enter **`new_film`** and follow the prompts to add a movie.
 
 Link to User Story: [Create a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/8)
-#### *Export a Movie List*
-**What it does:** Save your film collection as a JSON file for sharing or re-importing, or create a PDF that is easy to read, print, or share.
-
-**How to access it:** Enter `export_films`, choose JSON or PDF, and select where to save the file.
+### Export a Movie List
+- **What it does:** Save your film collection as a JSON file for sharing or re-importing, or create a PDF that is easy to read, print, or share.
+- **How to access it:** Enter **`export_films`**, choose JSON or PDF, and select where to save the file.
 
 Link to User Story: [Export a Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/7)
-#### *Persist the Current Movie List*
-**How it works:** Movies are saved automatically in `storage/films.json` when they are added, rated, updated, deleted, or imported. No separate command is needed.
+### Persist the Current Movie List
+- **How it works:** Movies are saved automatically in **`storage/films.json`** when they are added, rated, updated, deleted, or imported. No separate command is needed.
 
 Link to User Story: [Persist the Current Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/6)
-#### *Import a Movie List*
-**What it does:** Import a JSON file to add movies without entering each title manually. The app checks the data before saving it. You can test valid and invalid imports with `valid_import.json` and `invalid_import.json`.
-
-**How to access it:** Enter `import_file` and select the JSON file in the file dialog.
+### Import a Movie List
+- **What it does:** Import a JSON file to add movies without entering each title manually. The app checks the data before saving it. You can test valid and invalid imports with **`valid_import.json`** and **`invalid_import.json`**.
+- **How to access it:** Enter **`import_file`** and select the JSON file in the file dialog.
 
 Link to User Story: [Import a Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/5)
-#### *Movie List Gets Imported*
-**What happens:** After a successful import with `import_file`, the movies are added to your collection and can be found using the search menu.
+### Movie List Gets Imported
+- **What happens:** After a successful import with **`import_file`**, the movies are added to your collection and can be found using the search menu.
 
 Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/4)
 
