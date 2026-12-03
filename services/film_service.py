@@ -13,6 +13,22 @@ from storage.store_service import get_films_from_json, get_all_persisted_films
 from services import import_export_service, search_filter_service
 
 
+ACTIONS = {
+    "new_film": "Add a film to your collection.",
+    "get_all_films": "Display saved films.",
+    "rate_film": "Rate a film and record when you watched it.",
+    "update_film": "Edit the details of an existing film.",
+    "delete_film": "Delete a film from your collection.",
+    "import_file": "Import films from a JSON file.",
+    "export_films": "Export your collection to JSON or PDF.",
+    "search_filter_sort_movie": (
+        "Search, sort by rating, or browse top, lowest-rated, and unrated films."
+    ),
+    "help": "Show this command list.",
+    "end": "Exit the program.",
+}
+
+
 def import_file():
     return import_export_service.import_file()
 
@@ -264,5 +280,4 @@ def delete_film():
     films.pop(index)
     if _save_films(films):
         print(f"\"{film.title}\" has been deleted.")
-
 
