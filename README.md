@@ -165,6 +165,56 @@ python main.py
 ```
 The application is controlled through an interactive console menu.
 
+You have differnt commands to use the tool.
+
+Add a film to your collection.
+```bash
+new_film
+```
+
+Display saved films.
+```bash
+ get_all_films 
+```
+
+Rate a film and record when you watched it.
+```bash
+ rate_film 
+```
+
+Edit the details of an existing film.
+```bash
+ update_film 
+```
+
+Delete a film from your collection.
+```bash
+ delete_film
+```
+
+Import films from a JSON file.
+```bash
+import_file
+```
+
+Export your collection to JSON or PDF.
+```bash
+export_films
+```
+
+Search, sort by rating, or browse top, lowest-rated, and unrated films.
+```bash
+search_filter_sort_movie
+```
+
+```bash
+help
+```
+
+```bash
+end
+```
+
 ## Data
 A default set of data is already delivered under `storage/films.json`. It gets imported automatically when starting up the application.
 
