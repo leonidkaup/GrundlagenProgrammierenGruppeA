@@ -76,6 +76,9 @@ def get_all_films():
         print("No films found.")
         return
 
+    print("------------------------------------------------------------------------------")
+    print("Films:")
+
     for film in films:
         print(f"Title: {film['title']}")
         print(f"Release date: {film['dateOfRelease']}")
@@ -84,7 +87,7 @@ def get_all_films():
         print(f"Description: {film['description']}")
         print(f"Actors: {', '.join(film['actors'])}")
         print(f"Watch date: {film['watchdate']}")
-        print()
+        print("------------------------------------------------------------------------------")
 
 #Jonathan  Engel
 # rates a film and stores the rating together with the watch date
