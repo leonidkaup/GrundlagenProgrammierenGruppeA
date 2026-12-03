@@ -3,7 +3,7 @@ from services import film_service
 # Available commands and simple descriptions for the user.
 ACTIONS = {
     "new_film": "Add a film to your collection.",
-    "list_films": "Show all saved films (not available yet).",
+    "get_all_films": "Display saved films.",
     "rate_film": "Rate a film and record when you watched it.",
     "update_film": "Edit the details of an existing film.",
     "delete_film": "Delete a film from your collection.",

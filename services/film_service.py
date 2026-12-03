@@ -69,6 +69,23 @@ def _read_rating():
             continue
         return rating
 
+def get_all_films():
+    films = get_all_persisted_films()
+
+    if not films:
+        print("No films found.")
+        return
+
+    for film in films:
+        print(f"Title: {film['title']}")
+        print(f"Release date: {film['dateOfRelease']}")
+        print(f"Genre: {film['genre']}")
+        print(f"Rating: {film['rating']}")
+        print(f"Description: {film['description']}")
+        print(f"Actors: {', '.join(film['actors'])}")
+        print(f"Watch date: {film['watchdate']}")
+        print()
+
 #Jonathan  Engel
 # rates a film and stores the rating together with the watch date
 def rate_film():
@@ -247,5 +264,3 @@ def delete_film():
 
 
 # TODO: get_film()
-# TODO: get_all_films()
-
