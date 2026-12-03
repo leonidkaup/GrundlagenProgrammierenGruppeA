@@ -24,7 +24,8 @@ Link to User Story: [Filter and Sort Movies](https://github.com/leonidkaup/Grund
 
 Link to User Story: [Rate a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/12)
 ### Read a Movie
-- **How to access it:** Enter **`search_filter_sort_movie`** and search by title or actor. A separate command to list all movies is not available yet.
+- **How to access it:** Enter **`search_filter_sort_movie`** and search by title or actor.
+- **How to access it:** Enter **`get_all_films`** and get all films and their details.
 
 Link to User Story: [Read a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/11)
 ### Update a Movie
