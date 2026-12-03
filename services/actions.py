@@ -3,7 +3,7 @@ from services import film_service
 # All possible actions and their descriptions
 ACTIONS = {
     "new_film": "Create and save a film.",
-    "list_films": "Display saved films (not implemented yet).",
+    "get_all_films": "Display saved films.",
     "update_film": "Update a film (not implemented yet).",
     "delete_film": "Delete a film (not implemented yet).",
     "import_file": "Import films from a file (not implemented yet).",

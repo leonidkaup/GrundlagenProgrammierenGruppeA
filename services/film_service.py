@@ -162,16 +162,33 @@ def export_films():
             print("Export was Successful!")
         except:
             print("Export was not Successful!")
-        
 
+#read all the films from the JSON file and print them to the console
+#Léon Albert
+def get_all_films():
+    films = get_all_persisted_films()
 
+    if not films:
+        print("No films found.")
+        return
+
+    for film in films:
+        print(f"Title: {film['titel']}")
+        print(f"Release date: {film['dateOfRelease']}")
+        print(f"Genre: {film['genre']}")
+        print(f"Rating: {film['rating']}")
+        print(f"Description: {film['description']}")
+        print(f"Actors: {', '.join(film['actors'])}")
+        print(f"Watch date: {film['watchdate']}")
+        print()
 
 # TODO: get_film()
-# TODO: get_all_films()
 # TODO: update_film()
 # TODO: delete_film()
 # TODO: rate_film()
+
 # TODO: search_films()
 # TODO: top_films()
+
 # TODO: films_by_genre()
 # TODO: films_by_contributor()
