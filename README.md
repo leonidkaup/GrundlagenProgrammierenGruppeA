@@ -10,6 +10,9 @@ This Python console application provides an easy way to manage a list of movies 
 - Jonathan Engel
 - Léon Albert
 
+<details open>
+<summary><strong>User Stories</strong></summary>
+
 ## What you can do / User Stories
 If a collection already exists, the app displays all available commands at startup. Otherwise, it shows the options for adding or importing the first films. Type `help` to display the full command list once a collection is available.
 
@@ -62,6 +65,63 @@ Link to User Story: [Import a Movie List](https://github.com/leonidkaup/Grundlag
 
 Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/4)
 
+</details>
+
+<details open>
+<summary><strong>Functionalities</strong></summary>
+
+Add a film to your collection.
+```bash
+new_film
+```
+
+Display saved films.
+```bash
+ get_all_films 
+```
+
+Rate a film and record when you watched it.
+```bash
+ rate_film 
+```
+
+Edit the details of an existing film.
+```bash
+ update_film 
+```
+
+Delete a film from your collection.
+```bash
+ delete_film
+```
+
+Import films from a JSON file.
+```bash
+import_file
+```
+
+Export your collection to JSON or PDF.
+```bash
+export_films
+```
+
+Search, sort by rating, or browse top, lowest-rated, and unrated films.
+```bash
+search_filter_sort_movie
+```
+
+```bash
+help
+```
+
+```bash
+end
+```
+
+</details>
+
+<details open>
+<summary><strong>Implementation Documentation</strong></summary>
 ## Implementation Documentation
 ### Film Data Model
 A collection is a JSON array of film objects. Every object must contain exactly these fields:
@@ -139,7 +199,11 @@ persisted_films.append(films)
 store_films(persisted_films)
 ```
 
-## Team & Contribution
+</details>
+
+<details open>
+<summary><strong>Team & Project-Management</strong></summary>
+## Team & Project-Management
 ### Branches
 We used separate branches for our user stories to keep each feature's work organized.
 
@@ -156,7 +220,10 @@ Our template followed the pattern "As a …, I want to …, so that …" and inc
 
 ### Pull Requests and Issues
 We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.
+</details>
 
+<details open>
+<summary><strong>Installation & Usage</strong></summary>
 ## Installation
 
 ### Requirements
@@ -187,54 +254,8 @@ python main.py
 The application is controlled through an interactive console menu.
 
 You have differnt commands to use the tool.
+</details>
 
-Add a film to your collection.
-```bash
-new_film
-```
-
-Display saved films.
-```bash
- get_all_films 
-```
-
-Rate a film and record when you watched it.
-```bash
- rate_film 
-```
-
-Edit the details of an existing film.
-```bash
- update_film 
-```
-
-Delete a film from your collection.
-```bash
- delete_film
-```
-
-Import films from a JSON file.
-```bash
-import_file
-```
-
-Export your collection to JSON or PDF.
-```bash
-export_films
-```
-
-Search, sort by rating, or browse top, lowest-rated, and unrated films.
-```bash
-search_filter_sort_movie
-```
-
-```bash
-help
-```
-
-```bash
-end
-```
 
 ## Data
 A default set of data is already delivered under `storage/films.json`. It gets imported automatically when starting up the application.
