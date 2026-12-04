@@ -1,21 +1,6 @@
 from services import film_service
 
-# Available commands and simple descriptions for the user.
-ACTIONS = {
-    "new_film": "Add a film to your collection.",
-    "list_films": "Show all saved films (not available yet).",
-    "rate_film": "Rate a film and record when you watched it.",
-    "update_film": "Edit the details of an existing film.",
-    "delete_film": "Delete a film from your collection.",
-    "import_file": "Import films from a JSON file.",
-    "export_films": "Export your collection to JSON or PDF.",
-    "search_filter_sort_movie": (
-        "Search, sort by rating, or browse top, lowest-rated, and unrated films."
-    ),
-    "help": "Show this command list.",
-    "end": "Exit the program.",
-}
-
+ACTIONS = film_service.ACTIONS
 
 # handles action and redirects to the appropriate service function
 # Léon Albert

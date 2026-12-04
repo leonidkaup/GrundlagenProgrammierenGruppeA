@@ -13,6 +13,22 @@ from storage.store_service import get_films_from_json, get_all_persisted_films
 from services import import_export_service, search_filter_service
 
 
+ACTIONS = {
+    "new_film": "Add a film to your collection.",
+    "get_all_films": "Display saved films.",
+    "rate_film": "Rate a film and record when you watched it.",
+    "update_film": "Edit the details of an existing film.",
+    "delete_film": "Delete a film from your collection.",
+    "import_file": "Import films from a JSON file.",
+    "export_films": "Export your collection to JSON or PDF.",
+    "search_filter_sort_movie": (
+        "Search, sort by rating, or browse top, lowest-rated, and unrated films."
+    ),
+    "help": "Show this command list.",
+    "end": "Exit the program.",
+}
+
+
 def import_file():
     return import_export_service.import_file()
 
@@ -68,6 +84,26 @@ def _read_rating():
             print("Rating must be between 1 and 10.")
             continue
         return rating
+
+def get_all_films():
+    films = get_all_persisted_films()
+
+    if not films:
+        print("No films found.")
+        return
+
+    print("------------------------------------------------------------------------------")
+    print("Films:")
+
+    for film in films:
+        print(f"Title: {film['title']}")
+        print(f"Release date: {film['dateOfRelease']}")
+        print(f"Genre: {film['genre']}")
+        print(f"Rating: {film['rating']}")
+        print(f"Description: {film['description']}")
+        print(f"Actors: {', '.join(film['actors'])}")
+        print(f"Watch date: {film['watchdate']}")
+        print("------------------------------------------------------------------------------")
 
 #Jonathan  Engel
 # rates a film and stores the rating together with the watch date
@@ -244,8 +280,4 @@ def delete_film():
     films.pop(index)
     if _save_films(films):
         print(f"\"{film.title}\" has been deleted.")
-
-
-# TODO: get_film()
-# TODO: get_all_films()
 
