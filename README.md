@@ -11,7 +11,7 @@ This Python console application provides an easy way to manage a list of movies 
 - Léon Albert
 
 <details>
-<summary><strong>## User Stories</strong></summary>
+<summary><h2>User Stories</h2></summary>
 
 If a collection already exists, the app displays all available commands at startup. Otherwise, it shows the options for adding or importing the first films. Type `help` to display the full command list once a collection is available.
 
@@ -67,7 +67,7 @@ Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/Gru
 </details>
 
 <details>
-<summary><strong>## Functionalities</strong></summary>
+<summary><h2>Functionalities</h2></summary>
 
 Add a film to your collection.
 ```bash
@@ -120,7 +120,7 @@ end
 </details>
 
 <details>
-<summary><strong>## Installation & Usage</strong></summary>
+<summary><h2>Installation & Usage</h2></summary>
 
 ### Requirements
 
@@ -153,7 +153,7 @@ You have differnt commands to use the tool.
 </details>
 
 <details>
-<summary><strong>## Implementation Documentation</strong></summary>
+<summary><h2>Implementation Documentation</h2></summary>
 ### Film Data Model
 A collection is a JSON array of film objects. Every object must contain exactly these fields:
 
@@ -271,7 +271,7 @@ At the project root, `main.py` starts the application, `search_filter_service_te
 </details>
 
 <details>
-<summary><h2>## Team & Project-Management</h2></summary>
+<summary><h2>Team & Project-Management</h2></summary>
 ### Branches
 We used separate branches for our user stories to keep each feature's work organized.
 
