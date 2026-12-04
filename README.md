@@ -62,20 +62,6 @@ Link to User Story: [Import a Movie List](https://github.com/leonidkaup/Grundlag
 
 Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/4)
 
-### Organisation of User Stories
-We have created and organized our user stories as GitHub Issues and added a dedicated label and a uniform template to use GitHub as our centralized project organization platform. In addition it helped us also to track the progress of each Story.
-
-#### Labels
-In addition to the "User Story" label, we created a "Setup Init" label to identify and assign work that differs from the user stories:
-![alt text](image.png)
-
-#### Template
-Our user story template follows the pattern "As a …, I want to …, so that …" and includes clearly defined acceptance criteria.
-
-#### Pull Requests and Issues
-When a pull request is linked to an issue, the link appears on the issue page. If the pull request includes a closing reference such as `Closes #13`, GitHub automatically closes the issue when the pull request is merged.
-
-
 ## Implementation Documentation
 ### Film Data Model
 A collection is a JSON array of film objects. Every object must contain exactly these fields:
@@ -155,10 +141,20 @@ store_films(persisted_films)
 
 ## Team & Contribution
 ### Branches
-We used separate branches to develop our user stories and keep each feature's work organized.
+We used separate branches for our user stories to keep each feature's work organized.
 
-### Pull Requests
-We used pull requests to review and approve each others code before merging it into the main branch. Referencing GitLab issues in pull requests also helped us track their progress.
+### GitLab Issues
+We used GitLab Issues to organize our user stories and tasks. Each issue followed a shared template. Labels helped us group issues, track progress, and see what was done or still needed to be done.
+
+#### Labels
+We used the "User Story" label for user stories and the "Setup Init" label to identify and assign setup work that differed from them:
+![alt text](image.png)
+
+#### Issue Template
+Our template followed the pattern "As a …, I want to …, so that …" and included clear acceptance criteria.
+
+### Pull Requests and Issues
+We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.
 
 
 ## Installation
@@ -255,6 +251,7 @@ A default set of data is already delivered under `storage/films.json`. It gets i
 project/
 ├── .github/
 ├── docs/
+├── models/
 ├── services/
 ├── storage/
 ├── user-stories/
