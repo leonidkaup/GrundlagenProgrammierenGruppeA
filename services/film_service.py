@@ -55,7 +55,7 @@ def new_film():
             for actor in input("Actors (comma-separated): ").split(",")
             if actor.strip()
         ],
-        "watchdate": _read_date("Watch date (dd.mm.yyyy): "),
+        "watchdate": _read_watch_date(),
     }
     validate_film(film)
     append_and_store_films(film)
@@ -83,7 +83,10 @@ def _read_date(prompt):
 # Léon ALbert
 def _read_rating():
     while True:
-        rating_text = input("Rating (1-10): ").strip()
+        rating_text = input("Rating (1-10, press Enter to skip): ").strip()
+        if rating_text == "":
+            return None
+
         try:
             rating = int(rating_text)
         except ValueError:
@@ -94,6 +97,15 @@ def _read_rating():
             print("Rating must be between 1 and 10.")
             continue
         return rating
+
+
+def _format_rating(rating):
+    return "Not rated" if rating is None else rating
+
+
+def _format_watch_date(watch_date):
+    return "Not watched" if watch_date is None else watch_date
+
 
 def get_all_films():
     films = _load_films()
@@ -111,10 +123,10 @@ def get_all_films():
         print(f"Title: {film['title']}")
         print(f"Release date: {film['dateOfRelease']}")
         print(f"Genre: {film['genre']}")
-        print(f"Rating: {film['rating']}")
+        print(f"Rating: {_format_rating(film['rating'])}")
         print(f"Description: {film['description']}")
         print(f"Actors: {', '.join(film['actors'])}")
-        print(f"Watch date: {film['watchdate']}")
+        print(f"Watch date: {_format_watch_date(film['watchdate'])}")
         print("------------------------------------------------------------------------------")
 
 #Jonathan  Engel
@@ -128,20 +140,40 @@ def rate_film():
         return
 
     film = films[index]
-    print(f"Rating \"{film['title']}\" (current rating: {film['rating']})")
+    print(
+        f"Rating \"{film['title']}\" "
+        f"(current rating: {_format_rating(film['rating'])})"
+    )
     film["rating"] = _read_rating()
     film["watchdate"] = _read_watch_date()
 
     if _save_films(films):
+        rating_status = (
+            "has no rating"
+            if film["rating"] is None
+            else f"rated {film['rating']}/10"
+        )
+        watch_date_status = (
+            "watch date not recorded"
+            if film["watchdate"] is None
+            else f"watched on {film['watchdate']}"
+        )
         print(
-            f"\"{film['title']}\" rated {film['rating']}/10, "
-            f"watched on {film['watchdate']}."
+            f"\"{film['title']}\" {rating_status}; {watch_date_status}."
         )
 
 #Jonathan  Engel
 def _read_watch_date():
     while True:
-        date_text = _read_date("Watch date (dd.mm.yyyy): ")
+        date_text = input(
+            "Watch date (dd.mm.yyyy, press Enter to skip): "
+        ).strip()
+        if date_text == "":
+            return None
+
+        if not validate_date(date_text):
+            print("Please enter a valid date in dd.mm.yyyy format.")
+            continue
 
         if datetime.strptime(date_text, "%d.%m.%Y") > datetime.now():
             print("The watch date cannot be in the future.")
@@ -179,7 +211,7 @@ def _select_film(films, action):
     for number, film in enumerate(films, start=1):
         print(
             f"{number}. {film['title']} ({film['dateOfRelease']}) "
-            f"- Rating: {film['rating']}"
+            f"- Rating: {_format_rating(film['rating'])}"
         )
 
     while True:
@@ -280,10 +312,10 @@ def _print_film(film):
     print(f"Titel: {film['title']}")
     print(f"Date of release: {film['dateOfRelease']}")
     print(f"Genre: {film['genre']}")
-    print(f"Rating: {film['rating']}")
+    print(f"Rating: {_format_rating(film['rating'])}")
     print(f"Description: {film['description']}")
     print(f"Actors: {', '.join(film['actors'])}")
-    print(f"Watch date: {film['watchdate']}")
+    print(f"Watch date: {_format_watch_date(film['watchdate'])}")
 
 #Jonathan  Engel
 # removes a film from the list after the user confirmed it
@@ -303,4 +335,3 @@ def delete_film():
     films.pop(index)
     if _save_films(films):
         print(f"\"{film['title']}\" has been deleted.")
-
