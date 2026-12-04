@@ -65,7 +65,6 @@ Link to User Story: [Import a Movie List](https://github.com/leonidkaup/Grundlag
 Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/4)
 
 </details>
-
 <details>
 <summary><h2>Functionalities</h2></summary>
 
@@ -118,7 +117,6 @@ end
 ```
 
 </details>
-
 <details>
 <summary><h2>Installation & Usage</h2></summary>
 
@@ -149,11 +147,11 @@ python main.py
 ```
 The application is controlled through an interactive console menu.
 
-You have differnt commands to use the tool.
+You have differnt commands to use the tool. See them in the Functionalities
 </details>
-
 <details>
 <summary><h2>Implementation Documentation</h2></summary>
+
 ### Film Data Model
 A collection is a JSON array of film objects. Every object must contain exactly these fields:
 
@@ -269,9 +267,9 @@ project/
 At the project root, `main.py` starts the application, `search_filter_service_test.py` contains tests, and `requirements.txt` lists the external packages. The two import JSON files are sample files.
 
 </details>
-
 <details>
 <summary><h2>Team & Project-Management</h2></summary>
+
 ### Branches
 We used separate branches for our user stories to keep each feature's work organized.
 
