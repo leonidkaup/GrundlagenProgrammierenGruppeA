@@ -199,6 +199,44 @@ persisted_films.append(films)
 store_films(persisted_films)
 ```
 
+## Data
+A default set of data is already delivered under `storage/films.json`. It gets imported automatically when starting up the application.
+
+## Syntax
+- Variables and functions: lowercase_with_underscores
+- Classes: CamelCase
+- Constants: UPPERCASE_WITH_UNDERSCORES
+- Catch the most specific exceptions possible; avoid 'except:' without type
+
+## Project Structure
+
+```text
+project/
+├── .github/
+├── docs/
+├── models/
+├── services/
+├── storage/
+├── user-stories/
+├── utils/
+├── search_filter_service_test.py
+├── image.png
+├── invalid_import.json
+├── main.py
+├── README.md
+├── requirements.txt
+└── valid_import.json
+```
+
+- `.github/`: GitHub issue templates.
+- `docs/`: Diagrams and other project documentation.
+- `services/`: Film operations, search, import/export, and menu actions.
+- `storage/`: The saved film data and code for reading and writing it.
+- `user-stories/`: The project's user stories in different formats.
+- `utils/`: Shared helper functions, such as validation and sorting.
+
+At the project root, `main.py` starts the application, `search_filter_service_test.py` contains tests, and `requirements.txt` lists the external packages. The two import JSON files are sample files.
+
 </details>
 
 <details>
@@ -255,42 +293,3 @@ The application is controlled through an interactive console menu.
 
 You have differnt commands to use the tool.
 </details>
-
-
-## Data
-A default set of data is already delivered under `storage/films.json`. It gets imported automatically when starting up the application.
-
-## Syntax
-- Variables and functions: lowercase_with_underscores
-- Classes: CamelCase
-- Constants: UPPERCASE_WITH_UNDERSCORES
-- Catch the most specific exceptions possible; avoid 'except:' without type
-
-## Project Structure
-
-```text
-project/
-├── .github/
-├── docs/
-├── models/
-├── services/
-├── storage/
-├── user-stories/
-├── utils/
-├── search_filter_service_test.py
-├── image.png
-├── invalid_import.json
-├── main.py
-├── README.md
-├── requirements.txt
-└── valid_import.json
-```
-
-- `.github/`: GitHub issue templates.
-- `docs/`: Diagrams and other project documentation.
-- `services/`: Film operations, search, import/export, and menu actions.
-- `storage/`: The saved film data and code for reading and writing it.
-- `user-stories/`: The project's user stories in different formats.
-- `utils/`: Shared helper functions, such as validation and sorting.
-
-At the project root, `main.py` starts the application, `search_filter_service_test.py` contains tests, and `requirements.txt` lists the external packages. The two import JSON files are sample files.
