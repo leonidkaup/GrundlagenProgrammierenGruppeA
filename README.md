@@ -10,59 +10,186 @@ This Python console application provides an easy way to manage a list of movies 
 - Jonathan Engel
 - Léon Albert
 
-## What you can do / User Stories
-If a collection already exists, the app displays all available commands at startup. Otherwise, it shows the options for adding or importing the first films. Type `help` to display the full command list once a collection is available.
+<details>
+<summary><h2>User Stories</h2></summary>
 
 ### Filter and Sort Movies
-- **What you can do:** Search for movies by title or actor, sort the collection by rating, display a chosen number of top- or lowest-rated movies, or view unrated movies.
-- **How to access it:** Enter **`search_filter_sort_movie`** at the main prompt.
+**As a user,**
+I want to search, filter and sort my movie list
+so that I can quickly find the movies I am interested in.
 
 Link to User Story: [Filter and Sort Movies](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/13)
 ### Rate a Movie
-- **What you can do:** As a user, I should not only be able to print my entire movie list, as this can become difficult to navigate when it contains many entries. Filtering and sorting help me identify the highest and lowest rated movies or find a specific movie when deciding whether to recommend it to a friend.
-- **How to access it:** Enter **`rate_film`**, select a movie, then provide its rating and watch date.
+**As a user,**
+I want to rate a movie
+so that I can keep track of how much I liked it.
+I want to search, filter and sort my movie list
+so that I can quickly find the movies I am interested in.
 
 Link to User Story: [Rate a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/12)
 ### Read a Movie
-- **How to access it:** Enter **`search_filter_sort_movie`** and search by title or actor.
-- **How to access it:** Enter **`get_all_films`** and get all films and their details.
+**As a user,**
+I want to view my movie list
+so that I can see all currently stored movies.
 
 Link to User Story: [Read a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/11)
 ### Update a Movie
-- **What you can do:** Movie data is not always correct the first time: a title can contain a typo, the release date can be wrong, or I want to add more actors or a better description. Instead of deleting the movie and entering everything again, I can change only the fields I need. The current values are shown in brackets and can be kept by pressing Enter. A preview before saving makes sure that no data is changed by accident.
-- **How to access it:** Enter **`update_film`**, select a movie, change its details, and confirm the update.
+**As a user,**
+I want to update an existing movie
+so that I can keep my movie data accurate.
 
 Link to User Story: [Update a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/10)
 ### Delete a Movie
-- **What you can do:** Over time my list can contain movies that are no longer relevant, for example duplicates, wrongly imported entries or movies I am no longer interested in. Deleting them keeps the list clear and the search and filter results meaningful. Because a deleted movie cannot be restored, the application asks for confirmation before removing it.
-- **How to access it:** Enter **`delete_film`**, select a movie, and confirm its deletion.
+**As a user,**
+I want to delete a movie
+so that I can remove movies that are no longer relevant from my list.
 
 Link to User Story: [Delete a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/9)
 ### Create a Movie
-- **How to access it:** Enter **`new_film`** and follow the prompts to add a movie.
+**As a user,**
+I want to create a new movie
+so that my movie list is up to date.
 
 Link to User Story: [Create a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/8)
 ### Export a Movie List
-- **What you can do:** Save your film collection as a JSON file for sharing or re-importing, or create a PDF that is easy to read, print, or share.
-- **How to access it:** Enter **`export_films`**, choose JSON or PDF, and select where to save the file.
+**As a user,**
+I want to export my current movie list
+so that I can use or share the movie data outside the application.
 
 Link to User Story: [Export a Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/7)
-### Persist the Current Movie List
-- **How it works:** Movies are saved automatically in **`storage/films.json`** when they are added, rated, updated, deleted, or imported. No separate command is needed.
+### Persist Current Movie List
+**As a user,**
+I want to persist the current status of the list
+so that my movie data is available after restarting the application.
 
 Link to User Story: [Persist the Current Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/6)
-### Import a Movie List
-- **What you can do:** Import a JSON file to add movies without entering each title manually. The app checks the data before saving it. You can test valid and invalid imports with **`valid_import.json`** and **`invalid_import.json`**.
-- **How to access it:** Enter **`import_file`** and select the JSON file in the file dialog.
+### Import Movie List
+**As a user,**
+I want to import a movie list
+so that I can add multiple movies without entering them manually in the console.
 - **Data model:** See [Film Data Model](#film-data-model) for the required fields and a JSON example.
 
 Link to User Story: [Import a Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/5)
 ### Movie List Gets Imported
-- **What you can do:** After a successful import with **`import_file`**, the movies are added to your collection and can be found using the search menu.
+**As a user,**
+I want to load my persisted movie list
+So that my movie data is available after restarting the application.
 
 Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/4)
 
-## Implementation Documentation
+</details>
+<details>
+<summary><h2>Functionalities</h2></summary>
+
+If a collection already exists, the app displays all available commands at startup. Otherwise, it shows the options for adding or importing the first films. 
+
+#### New movie
+- **What you can do:** Create a new movie and add it to your collection.
+- **How to access it:** 
+```bash
+new_film
+```
+
+#### Read movies
+- **What you can do:** Get all movies currently stored.
+- **How to access it:**
+```bash
+ get_all_films 
+```
+
+#### Rate a film
+- **What you can do:** Rate a ilm u've watched from 1-10.
+- **How to access it:**
+```bash
+ rate_film 
+```
+
+#### Edit the details of an existing film.
+- **What you can do:** Movie data is not always correct the first time: a title can contain a typo, the release date can be wrong, or I want to add more actors or a better description. Instead of deleting the movie and entering everything again, I can change only the fields I need. The current values are shown in brackets and can be kept by pressing Enter. A preview before saving makes sure that no data is changed by accident.
+- **How to access it:**
+```bash
+ update_film 
+```
+
+#### Delete a film from your collection
+- **What you can do:** Over time my list can contain movies that are no longer relevant, for example duplicates, wrongly imported entries or movies I am no longer interested in. Deleting them keeps the list clear and the search and filter results meaningful. Because a deleted movie cannot be restored, the application asks for confirmation before removing it.
+- **How to access it:**
+```bash
+ delete_film
+```
+
+#### Import films from a JSON file
+- **What you can do:** Import a JSON file to add movies without entering each title manually. The app checks the data before saving it. You can test valid and invalid imports with **`valid_import.json`** and **`invalid_import.json`**. After a successful import with **`import_file`**, the movies are added to your collection and can be found using the search menu.
+
+- **How to access it:**
+```bash
+import_file
+```
+
+#### Export Movie list
+- **What you can do:** Save your film collection as a JSON file for sharing or re-importing, or create a PDF that is easy to read, print, or share.
+- **How to access it:** 
+```bash
+export_films
+```
+
+#### Search and filter movie
+- **What you can do:** Search for movies by title or actor, sort the collection by rating, display a chosen number of top- or lowest-rated movies, or view unrated movies.
+- **How to access it:**
+```bash
+search_filter_sort_movie
+```
+
+#### Help
+- **What you can do:** Get a overview from all the possible commands.
+- **How to access it:**
+```bash
+help
+```
+
+#### End
+- **What you can do:** Ends the program.
+- **How to access it:**
+```bash
+end
+```
+
+</details>
+<details>
+<summary><h2>Installation & Usage</h2></summary>
+
+### Requirements
+
+- Python 3.x
+- Required Python packages are listed in `requirements.txt`
+
+### Setup
+
+1. Clone the repository.
+2. Create and activate a virtual environment.
+3. Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+### Reportlab
+ReportLab is used to create PDF exports. It provides the page layout, text styles, and paragraph elements used to format the film information.
+
+
+## Usage
+
+Start the application with:
+
+```bash
+python main.py
+```
+The application is controlled through an interactive console menu.
+
+You have differnt commands to use the tool. See them in the Functionalities
+</details>
+<details>
+<summary><h2>Implementation Documentation</h2></summary>
+
 ### Film Data Model
 A collection is a JSON array of film objects. Every object must contain exactly these fields:
 
@@ -139,103 +266,6 @@ persisted_films.append(films)
 store_films(persisted_films)
 ```
 
-## Team & Contribution
-### Branches
-We used separate branches for our user stories to keep each feature's work organized.
-
-### GitLab Issues
-We used GitLab Issues to organize our user stories and tasks. Each issue followed a shared template. Labels helped us group issues, track progress, and see what was done or still needed to be done.
-
-#### Labels
-We used the "User Story" label for user stories and the "Setup Init" label to identify and assign setup work that differed from them:
-![alt text](image.png)
-
-#### Issue Template
-Our template followed the pattern "As a …, I want to …, so that …" and included clear acceptance criteria.
-![alt text](image-1.png)
-
-### Pull Requests and Issues
-We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.
-
-## Installation
-
-### Requirements
-
-- Python 3.x
-- Required Python packages are listed in `requirements.txt`
-
-### Setup
-
-1. Clone the repository.
-2. Create and activate a virtual environment.
-3. Install the dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-### Reportlab
-ReportLab is used to create PDF exports. It provides the page layout, text styles, and paragraph elements used to format the film information.
-
-
-## Usage
-
-Start the application with:
-
-```bash
-python main.py
-```
-The application is controlled through an interactive console menu.
-
-You have differnt commands to use the tool.
-
-Add a film to your collection.
-```bash
-new_film
-```
-
-Display saved films.
-```bash
- get_all_films 
-```
-
-Rate a film and record when you watched it.
-```bash
- rate_film 
-```
-
-Edit the details of an existing film.
-```bash
- update_film 
-```
-
-Delete a film from your collection.
-```bash
- delete_film
-```
-
-Import films from a JSON file.
-```bash
-import_file
-```
-
-Export your collection to JSON or PDF.
-```bash
-export_films
-```
-
-Search, sort by rating, or browse top, lowest-rated, and unrated films.
-```bash
-search_filter_sort_movie
-```
-
-```bash
-help
-```
-
-```bash
-end
-```
-
 ## Data
 A default set of data is already delivered under `storage/films.json`. It gets imported automatically when starting up the application.
 
@@ -273,3 +303,25 @@ project/
 - `utils/`: Shared helper functions, such as validation and sorting.
 
 At the project root, `main.py` starts the application, `search_filter_service_test.py` contains tests, and `requirements.txt` lists the external packages. The two import JSON files are sample files.
+
+</details>
+<details>
+<summary><h2>Team & Project-Management</h2></summary>
+
+### Branches
+We used separate branches for our user stories to keep each feature's work organized.
+
+### GitLab Issues
+We used GitLab Issues to organize our user stories and tasks. Each issue followed a shared template. Labels helped us group issues, track progress, and see what was done or still needed to be done.
+
+#### Labels
+We used the "User Story" label for user stories and the "Setup Init" label to identify and assign setup work that differed from them:
+![alt text](image.png)
+
+#### Issue Template
+Our template followed the pattern "As a …, I want to …, so that …" and included clear acceptance criteria.
+![alt text](image-1.png)
+
+### Pull Requests and Issues
+We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.
+</details>
