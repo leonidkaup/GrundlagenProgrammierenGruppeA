@@ -271,7 +271,9 @@ At the project root, `main.py` starts the application, `search_filter_service_te
 </details>
 
 <details>
-<summary> ## Team & Project-Management</summary>
+<summary>
+## Team & Project-Management
+</summary>
 ### Branches
 We used separate branches for our user stories to keep each feature's work organized.
 
