@@ -152,10 +152,10 @@ We used the "User Story" label for user stories and the "Setup Init" label to id
 
 #### Issue Template
 Our template followed the pattern "As a …, I want to …, so that …" and included clear acceptance criteria.
+![alt text](image-1.png)
 
 ### Pull Requests and Issues
 We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.
-
 
 ## Installation
 
