@@ -13,8 +13,6 @@ This Python console application provides an easy way to manage a list of movies 
 <details>
 <summary><h2>User Stories</h2></summary>
 
-If a collection already exists, the app displays all available commands at startup. Otherwise, it shows the options for adding or importing the first films. Type `help` to display the full command list once a collection is available.
-
 ### Filter and Sort Movies
 **As a user,**
 I want to search, filter and sort my movie list
@@ -82,6 +80,8 @@ Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/Gru
 </details>
 <details>
 <summary><h2>Functionalities</h2></summary>
+
+If a collection already exists, the app displays all available commands at startup. Otherwise, it shows the options for adding or importing the first films. 
 
 #### New movie
 - **What you can do:** Create a new movie and add it to your collection.
