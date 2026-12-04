@@ -121,6 +121,40 @@ end
 </details>
 
 <details>
+<summary><strong>Installation & Usage</strong></summary>
+## Installation
+
+### Requirements
+
+- Python 3.x
+- Required Python packages are listed in `requirements.txt`
+
+### Setup
+
+1. Clone the repository.
+2. Create and activate a virtual environment.
+3. Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+### Reportlab
+ReportLab is used to create PDF exports. It provides the page layout, text styles, and paragraph elements used to format the film information.
+
+
+## Usage
+
+Start the application with:
+
+```bash
+python main.py
+```
+The application is controlled through an interactive console menu.
+
+You have differnt commands to use the tool.
+</details>
+
+<details>
 <summary><strong>Implementation Documentation</strong></summary>
 ## Implementation Documentation
 ### Film Data Model
@@ -258,38 +292,4 @@ Our template followed the pattern "As a …, I want to …, so that …" and inc
 
 ### Pull Requests and Issues
 We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.
-</details>
-
-<details>
-<summary><strong>Installation & Usage</strong></summary>
-## Installation
-
-### Requirements
-
-- Python 3.x
-- Required Python packages are listed in `requirements.txt`
-
-### Setup
-
-1. Clone the repository.
-2. Create and activate a virtual environment.
-3. Install the dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-### Reportlab
-ReportLab is used to create PDF exports. It provides the page layout, text styles, and paragraph elements used to format the film information.
-
-
-## Usage
-
-Start the application with:
-
-```bash
-python main.py
-```
-The application is controlled through an interactive console menu.
-
-You have differnt commands to use the tool.
 </details>
