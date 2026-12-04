@@ -1,16 +1,16 @@
 # All services/functions related to films
 
-from datetime import datetime
-from utils.helper import validate_date
 import json
+from datetime import datetime
 
-from models.film_model import Film
-from storage.store_service import append_and_store_films
-from storage.store_service import get_films_from_json
-from storage.store_service import get_all_persisted_films
-from storage.store_service import store_films
-from storage.store_service import get_films_from_json, get_all_persisted_films
 from services import import_export_service, search_filter_service
+from storage.store_service import (
+    append_and_store_films,
+    get_all_persisted_films,
+    store_films,
+)
+from utils.film_validation import validate_film
+from utils.helper import validate_date
 
 
 ACTIONS = {
@@ -44,21 +44,31 @@ def search_filter_sort_movie():
 # writes a new film to the JSON file
 # Léon ALbert
 def new_film():
-    film = Film(
-        title=input("Title: "),
-        date_of_release=_read_date("Date of release (dd.mm.yyyy): "),
-        genre=input("Genre: "),
-        rating=_read_rating(),
-        description=input("Description: "),
-        actors=[
+    film = {
+        "title": _read_required_text("Title: "),
+        "dateOfRelease": _read_date("Date of release (dd.mm.yyyy): "),
+        "genre": _read_required_text("Genre: "),
+        "rating": _read_rating(),
+        "description": input("Description: "),
+        "actors": [
             actor.strip()
             for actor in input("Actors (comma-separated): ").split(",")
             if actor.strip()
         ],
-        watch_date=_read_date("Watch date (dd.mm.yyyy): "),
-    )
-    append_and_store_films(film.to_dict())
+        "watchdate": _read_date("Watch date (dd.mm.yyyy): "),
+    }
+    validate_film(film)
+    append_and_store_films(film)
     print("Film saved.")
+
+
+def _read_required_text(prompt):
+    while True:
+        text = input(prompt).strip()
+        if text:
+            return text
+        print("Please enter a value.")
+
 
 # Léon ALbert
 def _read_date(prompt):
@@ -86,8 +96,10 @@ def _read_rating():
         return rating
 
 def get_all_films():
-    films = get_all_persisted_films()
+    films = _load_films()
 
+    if films is None:
+        return
     if not films:
         print("No films found.")
         return
@@ -116,12 +128,15 @@ def rate_film():
         return
 
     film = films[index]
-    print(f"Rating \"{film.title}\" (current rating: {film.rating})")
-    film.rating = _read_rating()
-    film.watch_date = _read_watch_date()
+    print(f"Rating \"{film['title']}\" (current rating: {film['rating']})")
+    film["rating"] = _read_rating()
+    film["watchdate"] = _read_watch_date()
 
     if _save_films(films):
-        print(f"\"{film.title}\" rated {film.rating}/10, watched on {film.watch_date}.")
+        print(
+            f"\"{film['title']}\" rated {film['rating']}/10, "
+            f"watched on {film['watchdate']}."
+        )
 
 #Jonathan  Engel
 def _read_watch_date():
@@ -133,27 +148,27 @@ def _read_watch_date():
             continue
         return date_text
 #Jonathan  Engel
-# loads all persisted films as Film objects, returns None if the file is not valid
+# Loads and validates the persisted list of film dictionaries.
 def _load_films():
     try:
-        films = get_all_persisted_films()
-
-        if not isinstance(films, list):
-            raise TypeError("expected a list of films")
-        return [Film.from_dict(film) for film in films]
+        return get_all_persisted_films()
 
     except (json.JSONDecodeError, KeyError, TypeError, PermissionError, ValueError) as error:
         print(f"The films could not be read: {error}")
         return None
-#Jonathan  Engel
-# writes all films back to the JSON file, returns True if it worked
+
+
 def _save_films(films):
     try:
-        store_films([film.to_dict() for film in films])
+        for film in films:
+            validate_film(film)
+        store_films(films)
         return True
-    except OSError as error:
+    except (OSError, ValueError) as error:
         print(f"The films could not be saved: {error}")
         return False
+
+
 #Jonathan  Engel
 # shows all films numbered and lets the user pick one, returns the index
 def _select_film(films, action):
@@ -162,7 +177,10 @@ def _select_film(films, action):
         return None
 
     for number, film in enumerate(films, start=1):
-        print(f"{number}. {film.title} ({film.date_of_release}) - Rating: {film.rating}")
+        print(
+            f"{number}. {film['title']} ({film['dateOfRelease']}) "
+            f"- Rating: {film['rating']}"
+        )
 
     while True:
         choice = input(f"Number of the film to {action} (or \"q\" to cancel): ").strip()
@@ -192,14 +210,19 @@ def update_film():
 
     old_film = films[index]
     print("Press Enter to keep the value shown in [brackets].")
-    updated_film = Film(
-        title=_read_title_or_keep(old_film.title, films, index),
-        date_of_release=_read_date_or_keep("Date of release (dd.mm.yyyy)", old_film.date_of_release),
-        genre=_read_text_or_keep("Genre", old_film.genre),
-        rating=old_film.rating,
-        description=_read_text_or_keep("Description", old_film.description),
-        actors=_read_actors_or_keep(old_film.actors),
-        watch_date=old_film.watch_date,
+    updated_film = old_film.copy()
+    updated_film.update(
+        {
+            "title": _read_title_or_keep(old_film["title"], films, index),
+            "dateOfRelease": _read_date_or_keep(
+                "Date of release (dd.mm.yyyy)", old_film["dateOfRelease"]
+            ),
+            "genre": _read_text_or_keep("Genre", old_film["genre"]),
+            "description": _read_text_or_keep(
+                "Description", old_film["description"]
+            ),
+            "actors": _read_actors_or_keep(old_film["actors"]),
+        }
     )
 
     print("\nPreview:")
@@ -210,7 +233,7 @@ def update_film():
 
     films[index] = updated_film
     if _save_films(films):
-        print(f"\"{updated_film.title}\" has been updated.")
+        print(f"\"{updated_film['title']}\" has been updated.")
 
 #Jonathan  Engel
 def _read_text_or_keep(prompt, current):
@@ -227,7 +250,7 @@ def _read_title_or_keep(current, films, index):
         duplicate = False
 
         for number, film in enumerate(films):
-            if number != index and film.title.lower() == title.lower():
+            if number != index and film["title"].lower() == title.lower():
                 duplicate = True
 
         if duplicate:
@@ -254,13 +277,13 @@ def _read_actors_or_keep(current):
     return [actor.strip() for actor in actors_text.split(",") if actor.strip()]
 
 def _print_film(film):
-    print(f"Titel: {film.title}")
-    print(f"Date of release: {film.date_of_release}")
-    print(f"Genre: {film.genre}")
-    print(f"Rating: {film.rating}")
-    print(f"Description: {film.description}")
-    print(f"Actors: {', '.join(film.actors)}")
-    print(f"Watch date: {film.watch_date}")
+    print(f"Titel: {film['title']}")
+    print(f"Date of release: {film['dateOfRelease']}")
+    print(f"Genre: {film['genre']}")
+    print(f"Rating: {film['rating']}")
+    print(f"Description: {film['description']}")
+    print(f"Actors: {', '.join(film['actors'])}")
+    print(f"Watch date: {film['watchdate']}")
 
 #Jonathan  Engel
 # removes a film from the list after the user confirmed it
@@ -273,11 +296,11 @@ def delete_film():
         return
 
     film = films[index]
-    if not _confirm(f"Really delete \"{film.title}\"?"):
+    if not _confirm(f"Really delete \"{film['title']}\"?"):
         print("Deletion cancelled.")
         return
 
     films.pop(index)
     if _save_films(films):
-        print(f"\"{film.title}\" has been deleted.")
+        print(f"\"{film['title']}\" has been deleted.")
 
