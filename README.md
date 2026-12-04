@@ -10,16 +10,16 @@ This Python console application provides an easy way to manage a list of movies 
 - Jonathan Engel
 - Léon Albert
 
-## Functionalities / User Stories
-At startup, the app displays the available commands. Enter a command at the main prompt to open that feature. Type `help` to display the command list again.
+## What you can do / User Stories
+If a collection already exists, the app displays all available commands at startup. Otherwise, it shows the options for adding or importing the first films. Type `help` to display the full command list once a collection is available.
 
 ### Filter and Sort Movies
-- **What it does:** Search for movies by title or actor, sort the collection by rating, display a chosen number of top- or lowest-rated movies, or view unrated movies.
+- **What you can do:** Search for movies by title or actor, sort the collection by rating, display a chosen number of top- or lowest-rated movies, or view unrated movies.
 - **How to access it:** Enter **`search_filter_sort_movie`** at the main prompt.
 
 Link to User Story: [Filter and Sort Movies](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/13)
 ### Rate a Movie
-- **What it does:** As a user, I should not only be able to print my entire movie list, as this can become difficult to navigate when it contains many entries. Filtering and sorting help me identify the highest and lowest rated movies or find a specific movie when deciding whether to recommend it to a friend.
+- **What you can do:** As a user, I should not only be able to print my entire movie list, as this can become difficult to navigate when it contains many entries. Filtering and sorting help me identify the highest and lowest rated movies or find a specific movie when deciding whether to recommend it to a friend.
 - **How to access it:** Enter **`rate_film`**, select a movie, then provide its rating and watch date.
 
 Link to User Story: [Rate a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/12)
@@ -29,12 +29,12 @@ Link to User Story: [Rate a Movie](https://github.com/leonidkaup/GrundlagenProgr
 
 Link to User Story: [Read a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/11)
 ### Update a Movie
-- **What it does:** Movie data is not always correct the first time: a title can contain a typo, the release date can be wrong, or I want to add more actors or a better description. Instead of deleting the movie and entering everything again, I can change only the fields I need. The current values are shown in brackets and can be kept by pressing Enter. A preview before saving makes sure that no data is changed by accident.
+- **What you can do:** Movie data is not always correct the first time: a title can contain a typo, the release date can be wrong, or I want to add more actors or a better description. Instead of deleting the movie and entering everything again, I can change only the fields I need. The current values are shown in brackets and can be kept by pressing Enter. A preview before saving makes sure that no data is changed by accident.
 - **How to access it:** Enter **`update_film`**, select a movie, change its details, and confirm the update.
 
 Link to User Story: [Update a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/10)
 ### Delete a Movie
-- **What it does:** Over time my list can contain movies that are no longer relevant, for example duplicates, wrongly imported entries or movies I am no longer interested in. Deleting them keeps the list clear and the search and filter results meaningful. Because a deleted movie cannot be restored, the application asks for confirmation before removing it.
+- **What you can do:** Over time my list can contain movies that are no longer relevant, for example duplicates, wrongly imported entries or movies I am no longer interested in. Deleting them keeps the list clear and the search and filter results meaningful. Because a deleted movie cannot be restored, the application asks for confirmation before removing it.
 - **How to access it:** Enter **`delete_film`**, select a movie, and confirm its deletion.
 
 Link to User Story: [Delete a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/9)
@@ -43,7 +43,7 @@ Link to User Story: [Delete a Movie](https://github.com/leonidkaup/GrundlagenPro
 
 Link to User Story: [Create a Movie](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/8)
 ### Export a Movie List
-- **What it does:** Save your film collection as a JSON file for sharing or re-importing, or create a PDF that is easy to read, print, or share.
+- **What you can do:** Save your film collection as a JSON file for sharing or re-importing, or create a PDF that is easy to read, print, or share.
 - **How to access it:** Enter **`export_films`**, choose JSON or PDF, and select where to save the file.
 
 Link to User Story: [Export a Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/7)
@@ -52,12 +52,13 @@ Link to User Story: [Export a Movie List](https://github.com/leonidkaup/Grundlag
 
 Link to User Story: [Persist the Current Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/6)
 ### Import a Movie List
-- **What it does:** Import a JSON file to add movies without entering each title manually. The app checks the data before saving it. You can test valid and invalid imports with **`valid_import.json`** and **`invalid_import.json`**.
+- **What you can do:** Import a JSON file to add movies without entering each title manually. The app checks the data before saving it. You can test valid and invalid imports with **`valid_import.json`** and **`invalid_import.json`**.
 - **How to access it:** Enter **`import_file`** and select the JSON file in the file dialog.
+- **Data model:** See [Film Data Model](#film-data-model) for the required fields and a JSON example.
 
 Link to User Story: [Import a Movie List](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/5)
 ### Movie List Gets Imported
-- **What happens:** After a successful import with **`import_file`**, the movies are added to your collection and can be found using the search menu.
+- **What you can do:** After a successful import with **`import_file`**, the movies are added to your collection and can be found using the search menu.
 
 Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/GrundlagenProgrammierenGruppeA/issues/4)
 
@@ -76,21 +77,45 @@ When a pull request is linked to an issue, the link appears on the issue page. I
 
 
 ## Implementation Documentation
-### Data Model and Film Object
-We created a `Film` class to represent each film. It stores the title, release date, genre, rating, description, actors, and watch date. The class keeps the data organized and helps check that each film is valid.
+### Film Data Model
+A collection is a JSON array of film objects. Every object must contain exactly these fields:
+
+| Field | Type | Rules |
+|---|---|---|
+| `title` | String | Must not be empty |
+| `dateOfRelease` | String | Valid date in `dd.mm.yyyy` format |
+| `genre` | String | Must not be empty |
+| `rating` | Integer or `null` | Integer from 1 to 10 |
+| `description` | String | May be empty |
+| `actors` | Array of strings | May be empty |
+| `watchdate` | String or `null` | Valid date or `null` |
+
+Example:
+
+```json
+[
+  {
+    "title": "Example Film",
+    "dateOfRelease": "15.06.2020",
+    "genre": "Drama",
+    "rating": null,
+    "description": "Example description.",
+    "actors": [],
+    "watchdate": null
+  }
+]
+```
+
+The same structure is used by the services and in `storage/films.json`.
+
 ### Data Validation
-When importing films, the `Film.from_dict` class method checks each film dictionary before it is added to the film list. It checks that the dictionary(json is a list of dicts) has the expected attribute names and that each value has the correct type and format. It also checks whether empty or `null` values are allowed. The method returns a `Film` object when the data is valid.
+The `validate_film` function in `utils/film_validation.py` checks that each dictionary has exactly the expected keys and that each value has the correct type and format. The same function is used when importing, loading, and saving films. Invalid data raises a `ValueError`.
 
 Here is an example of title validation:
 ```
- if type(data["title"]) != str or len(data["title"]) < 1:
-            raise ValueError(
-                f"Validation failed: title is {data['title']}; "
-                "expected a non-empty string"
-            )
+if type(data["title"]) is not str or not data["title"]:
+    raise ValueError("title must be a non-empty string")
 ```
-
-**Class method:** A class method (`@classmethod`) belongs to the `Film` class rather than to one specific film object. It receives the class as `cls`(construction plan). We use `from_dict` to validate a dictionary and create a `Film` object from it, without needing an existing film object.
 
 ### Error Handling
 The service functions handle errors when something goes wrong during an action. They show a clear message instead of an unexplained Python error.
@@ -246,7 +271,6 @@ project/
 
 - `.github/`: GitHub issue templates.
 - `docs/`: Diagrams and other project documentation.
-- `models/`: The film data model and its validation.
 - `services/`: Film operations, search, import/export, and menu actions.
 - `storage/`: The saved film data and code for reading and writing it.
 - `user-stories/`: The project's user stories in different formats.

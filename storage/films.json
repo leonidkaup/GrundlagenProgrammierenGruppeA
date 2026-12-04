@@ -57,7 +57,7 @@
       "Tsutomu Tatsumi",
       "Ayano Shiraishi"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "Forrest Gump",
@@ -129,7 +129,7 @@
       "Arnold Schwarzenegger",
       "Linda Hamilton"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "Wild Tales",
@@ -165,7 +165,7 @@
       "Hugh Jackman",
       "Jake Gyllenhaal"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "Back to the Future",
@@ -213,7 +213,7 @@
       "Malcolm McDowell",
       "Patrick Magee"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "A Beautiful Mind",
@@ -231,13 +231,13 @@
     "title": "Barry Lyndon",
     "dateOfRelease": "18.12.1975",
     "genre": "Adventure",
-    "rating": 8,
+    "rating": 4,
     "description": "An adventurous journey with unexpected challenges, featuring Ryan O'Neal and Marisa Berenson.",
     "actors": [
       "Ryan O'Neal",
       "Marisa Berenson"
     ],
-    "watchdate": "07.01.2026"
+    "watchdate": "21.12.2025"
   },
   {
     "title": "Dune",
@@ -273,7 +273,7 @@
       "Henry Fonda",
       "Charles Bronson"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "Scarface",
@@ -285,7 +285,7 @@
       "Al Pacino",
       "Michelle Pfeiffer"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "Witness for the Prosecution",
@@ -357,7 +357,7 @@
       "Jeff Bridges",
       "John Goodman"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "Toy Story 3",
@@ -465,7 +465,7 @@
       "Ralph Fiennes",
       "F. Murray Abraham"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "The Lives of Others",
@@ -489,7 +489,7 @@
       "Charles Chaplin",
       "Virginia Cherrill"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "The Best Years of Our Lives",
@@ -549,7 +549,7 @@
       "Orson Welles",
       "Joseph Cotten"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "The Wolf of Wall Street",
@@ -561,7 +561,7 @@
       "Leonardo DiCaprio",
       "Jonah Hill"
     ],
-    "watchdate": ""
+    "watchdate": null
   },
   {
     "title": "The Grapes of Wrath",
@@ -597,6 +597,6 @@
       "Hugo Weaving",
       "Natalie Portman"
     ],
-    "watchdate": ""
+    "watchdate": null
   }
 ]

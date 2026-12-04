@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from models.film_model import Film
+from utils.film_validation import validate_film
 
 FILMS_FILE = Path(__file__).resolve().with_name("films.json")
 
@@ -9,7 +9,12 @@ FILMS_FILE = Path(__file__).resolve().with_name("films.json")
 # get films from the defined persistent JSON-file
 # Leonid Kaup
 def get_all_persisted_films():
-    return get_films_from_json(FILMS_FILE)
+    films = get_films_from_json(FILMS_FILE)
+    if not isinstance(films, list):
+        raise TypeError("films must be a list")
+    for film in films:
+        validate_film(film)
+    return films
 
 #Leonid Kaup / Léon Albert
 # get films from a json file in general
@@ -30,12 +35,18 @@ def append_and_store_films(films):
 # Leonid Kaup
 # Store input list of this function in json
 def store_films(films):
-    if films is not None:
-        with FILMS_FILE.open("w", encoding="utf-8") as file:
-            json.dump(films, file, indent=2, ensure_ascii=False)
-            file.write("\n")
-    else: 
+    if films is None:
         print("An error occured while persiting the films to json. No action taken")
+        return
+
+    if not isinstance(films, list):
+        raise TypeError("films must be a list")
+    for film in films:
+        validate_film(film)
+
+    with FILMS_FILE.open("w", encoding="utf-8") as file:
+        json.dump(films, file, indent=2, ensure_ascii=False)
+        file.write("\n")
 
 #Léon Albert
 # Check if the JSON file exists
@@ -48,13 +59,12 @@ def json_exists():
         return False
 
     try:
-        films = get_all_persisted_films()
-        if not isinstance(films, list):
-            raise TypeError
-        for data in films:
-            Film.from_dict(data)
-    except (json.JSONDecodeError, KeyError, TypeError):
-        print("The persistant JSON data structure does not match the Film model or is corrupted. Please delete the current file to reset it, or fix it manually. If you delete it your data will be lost.")
+        get_all_persisted_films()
+    except (json.JSONDecodeError, TypeError, ValueError) as error:
+        print(
+            "The persistent JSON data is invalid or corrupted "
+            f"({error}). Please correct it manually or delete the file to reset it."
+        )
         exit()
         
     return True

@@ -2,7 +2,7 @@
 def search_by_title(filmlist, title):
     result = []
     for film in filmlist:
-        film_title = film.get("title", film.get("titel", ""))
+        film_title = film["title"]
         if title.lower().strip() in film_title.lower().strip():
             result.append(film)
     return result
@@ -57,7 +57,7 @@ def unrated_films(filmlist):
     return result
 
 #Leonid Kaup
-# used by top and flop
+#used by top and flop
 def _read_result_count(prompt):
     while True:
         count_text = input(

@@ -8,12 +8,12 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.platypus.doctemplate import LayoutError
 
-from models.film_model import Film
 from storage.store_service import (
     append_and_store_films,
     get_all_persisted_films,
     get_films_from_json,
 )
+from utils.film_validation import validate_film
 
 #import films from a .json file
 #Leonid Kaup
@@ -39,7 +39,7 @@ def import_file():
 
         #validate data
         for film in imported_films:
-            Film.from_dict(film)
+            validate_film(film)
 
         # if list is not empty append to current list
         if imported_films:
@@ -65,7 +65,12 @@ def import_file():
 
 #Leonid Kaup
 def export_films():
-    persisted_films = get_all_persisted_films()
+    try:
+        persisted_films = get_all_persisted_films()
+    except (json.JSONDecodeError, OSError, TypeError, ValueError) as error:
+        print(f"Export failed: The saved film data could not be read: {error}")
+        return
+
     if not persisted_films:
         print("No Films available to export")
         return
