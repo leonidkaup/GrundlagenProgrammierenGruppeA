@@ -86,8 +86,6 @@ def search_movies_by_actor():
             return
         except json.JSONDecodeError:
             print("Search failed: The saved film list is not valid JSON.")
-        except KeyError:
-            print("Search failed: A film is missing required information.")
         except TypeError:
             print("Search failed: A film has an unexpected data format.")
         except ValueError:
@@ -112,8 +110,6 @@ def search_movies_by_title():
             return
         except json.JSONDecodeError:
             print("Search failed: The saved film list is not valid JSON.")
-        except KeyError:
-            print("Search failed: A film is missing required information.")
         except TypeError:
             print("Search failed: A film has an unexpected data format.")
         except ValueError:
@@ -127,8 +123,6 @@ def sort_movies_by_rating():
         _print_search_results(result)
     except json.JSONDecodeError:
         print("Sorting failed: The saved film list is not valid JSON.")
-    except KeyError:
-        print("Sorting failed: A film is missing required information.")
     except TypeError:
         print("Sorting failed: A film has an unexpected data format.")
     except ValueError:
@@ -145,8 +139,6 @@ def show_top_movies():
         _print_search_results(result)
     except json.JSONDecodeError:
         print("Could not get top-rated movies: The saved film list is not valid JSON.")
-    except KeyError:
-        print("Could not get top-rated movies: A film is missing required information.")
     except TypeError:
         print("Could not get top-rated movies: A film has an unexpected data format.")
     except ValueError:
@@ -163,8 +155,6 @@ def show_flop_movies():
         _print_search_results(result)
     except json.JSONDecodeError:
         print("Could not get lowest-rated movies: The saved film list is not valid JSON.")
-    except KeyError:
-        print("Could not get lowest-rated movies: A film is missing required information.")
     except TypeError:
         print("Could not get lowest-rated movies: A film has an unexpected data format.")
     except ValueError:
@@ -178,8 +168,6 @@ def show_unrated_movies():
         _print_search_results(result)
     except json.JSONDecodeError:
         print("Could not get unrated movies: The saved film list is not valid JSON.")
-    except KeyError:
-        print("Could not get unrated movies: A film is missing required information.")
     except TypeError:
         print("Could not get unrated movies: A film has an unexpected data format.")
     except ValueError:
