@@ -255,7 +255,6 @@ A default set of data is already delivered under `storage/films.json`. It gets i
 project/
 ├── .github/
 ├── docs/
-├── models/
 ├── services/
 ├── storage/
 ├── user-stories/
