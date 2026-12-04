@@ -10,7 +10,7 @@ This Python console application provides an easy way to manage a list of movies 
 - Jonathan Engel
 - Léon Albert
 
-<details open>
+<details>
 <summary><strong>User Stories</strong></summary>
 
 ## What you can do / User Stories
@@ -67,7 +67,7 @@ Link to User Story: [Movie List Gets Imported](https://github.com/leonidkaup/Gru
 
 </details>
 
-<details open>
+<details>
 <summary><strong>Functionalities</strong></summary>
 
 Add a film to your collection.
@@ -120,7 +120,7 @@ end
 
 </details>
 
-<details open>
+<details>
 <summary><strong>Implementation Documentation</strong></summary>
 ## Implementation Documentation
 ### Film Data Model
@@ -201,7 +201,7 @@ store_films(persisted_films)
 
 </details>
 
-<details open>
+<details>
 <summary><strong>Team & Project-Management</strong></summary>
 ## Team & Project-Management
 ### Branches
@@ -222,7 +222,7 @@ Our template followed the pattern "As a …, I want to …, so that …" and inc
 We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.
 </details>
 
-<details open>
+<details>
 <summary><strong>Installation & Usage</strong></summary>
 ## Installation
 
