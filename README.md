@@ -119,7 +119,7 @@ new_film
 ```
 
 #### Import films from a JSON file
-- **What you can do:** Import a JSON file to add movies without entering each title manually. The app checks the data before saving it. You can test valid and invalid imports with **`valid_import.json`** and **`invalid_import.json`**. After a successful import with **`import_file`**, the movies are added to your collection and can be found using the search menu.
+- **What you can do:** Import a JSON file to add movies without entering each title manually. The app checks the data before saving it. You can test valid and invalid imports with **`import_files/validimport.json`** and **`import_files/corruptedfilms.json`**. After a successful import with **`import_file`**, the movies are added to your collection and can be found using the search menu.
 
 - **How to access it:**
 ```bash
