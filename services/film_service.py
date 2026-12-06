@@ -21,7 +21,7 @@ ACTIONS = {
     "delete_film": "Delete a film from your collection.",
     "import_file": "Import films from a JSON file.",
     "export_films": "Export your collection to JSON or PDF.",
-    "search_filter_sort_movie": (
+    "browse_films": (
         "Search, sort by rating, or browse top, lowest-rated, and unrated films."
     ),
     "help": "Show this command list.",
@@ -37,8 +37,8 @@ def export_films():
     return import_export_service.export_films()
 
 
-def search_filter_sort_movie():
-    return search_filter_service.search_filter_sort_movie()
+def browse_films():
+    return search_filter_service.browse_films()
 
 
 # writes a new film to the JSON file
