@@ -133,11 +133,11 @@ import_file
 export_films
 ```
 
-#### Search and filter movie
+#### Browse movies
 - **What you can do:** Search for movies by title or actor, sort the collection by rating, display a chosen number of top- or lowest-rated movies, or view unrated movies.
 - **How to access it:**
 ```bash
-search_filter_sort_movie
+browse_films
 ```
 
 #### Help

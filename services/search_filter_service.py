@@ -13,7 +13,7 @@ from utils.sort_filter_helper import (
 )
 
 #Leonid Kaup
-def search_filter_sort_movie():
+def browse_films():
     while True:
         action = input(
             "\nHow would you like to browse your movies?\n"
