@@ -90,14 +90,14 @@ If a collection already exists, the app displays all available commands at start
 new_film
 ```
 
-#### Read movies
+#### Read movies
 - **What you can do:** Get all movies currently stored.
 - **How to access it:**
 ```bash
  get_all_films 
 ```
 
-#### Rate a film
+#### Rate a film
 - **What you can do:** Rate a ilm u've watched from 1-10.
 - **How to access it:**
 ```bash
@@ -281,28 +281,28 @@ A default set of data is already delivered under `storage/films.json`. It gets i
 project/
 ├── .github/
 ├── docs/
-├── models/
+├── img/
+├── import_files/
 ├── services/
 ├── storage/
 ├── user-stories/
 ├── utils/
-├── search_filter_service_test.py
-├── image.png
-├── invalid_import.json
 ├── main.py
 ├── README.md
 ├── requirements.txt
-└── valid_import.json
+├── .gitignore
 ```
 
 - `.github/`: GitHub issue templates.
 - `docs/`: Diagrams and other project documentation.
+- `img/`: Images used by the project documentation and README.
+- `import_files/`: Sample JSON files for importing films.
 - `services/`: Film operations, search, import/export, and menu actions.
-- `storage/`: The saved film data and code for reading and writing it.
+- `storage/`: The saved film data (`films.json`) and code for reading and writing it.
 - `user-stories/`: The project's user stories in different formats.
 - `utils/`: Shared helper functions, such as validation and sorting.
 
-At the project root, `main.py` starts the application, `search_filter_service_test.py` contains tests, and `requirements.txt` lists the external packages. The two import JSON files are sample files.
+At the project root, `main.py` starts the application and `requirements.txt` lists the external packages.
 
 </details>
 <details>
@@ -316,11 +316,11 @@ We used GitLab Issues to organize our user stories and tasks. Each issue followe
 
 #### Labels
 We used the "User Story" label for user stories and the "Setup Init" label to identify and assign setup work that differed from them:
-![alt text](image.png)
+![alt text](img/image.png)
 
 #### Issue Template
 Our template followed the pattern "As a …, I want to …, so that …" and included clear acceptance criteria.
-![alt text](image-1.png)
+![alt text](img/image-1.png)
 
 ### Pull Requests and Issues
 We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.

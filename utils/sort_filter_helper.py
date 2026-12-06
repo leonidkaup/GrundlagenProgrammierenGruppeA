@@ -36,14 +36,30 @@ def rating(film):
 
 #Leonid Kaup
 def top_films(filmlist, top_number):
-    sorted_list = sort_list_by_rating(filmlist)
+    # sort out unrated films
+    rated_films = [
+        film for film in filmlist
+        if film["rating"] is not None
+    ]
+    if not rated_films:
+     return []
+
+    sorted_list = sort_list_by_rating(rated_films)
     if top_number > len(sorted_list):
         top_number = len(sorted_list)
     return sorted_list[:top_number]
 
 #Leonid Kaup
 def flop_films(filmlist, flop_number):
-    sorted_list = sort_list_by_rating(filmlist)
+    # sort out unrated films
+    rated_films = [
+        film for film in filmlist
+        if film["rating"] is not None
+    ]
+    if not rated_films:
+     return []
+
+    sorted_list = sort_list_by_rating(rated_films)
     if flop_number > len(sorted_list):
         flop_number = len(sorted_list)
     return sorted_list[-flop_number:]
@@ -80,7 +96,10 @@ def _print_search_results(films):
         return
 
     print("\nMovies:")
-    for film in films:
+    for index, film in enumerate(films):
+        if index > 0:
+            print("\n" + "-" * 60)
+
         title = film["title"]
         date_of_release = film["dateOfRelease"]
         genre = film["genre"]
