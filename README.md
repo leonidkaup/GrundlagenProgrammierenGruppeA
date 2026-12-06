@@ -285,7 +285,6 @@ project/
 ├── import_files/
 ├── services/
 ├── storage/
-├── user-stories/
 ├── utils/
 ├── main.py
 ├── README.md
@@ -294,12 +293,11 @@ project/
 ```
 
 - `.github/`: GitHub issue templates.
-- `docs/`: Diagrams and other project documentation.
+- `docs/`: Diagrams and project documentation, including the user stories.
 - `img/`: Images used by the project documentation and README.
 - `import_files/`: Sample JSON files for importing films.
 - `services/`: Film operations, search, import/export, and menu actions.
 - `storage/`: The saved film data (`films.json`) and code for reading and writing it.
-- `user-stories/`: The project's user stories in different formats.
 - `utils/`: Shared helper functions, such as validation and sorting.
 
 At the project root, `main.py` starts the application and `requirements.txt` lists the external packages.
@@ -334,9 +332,9 @@ The following flow diagrams represent the original planning concept and do not n
 - [Basic application flow](docs/basic_programm_flow.png)
 - [Persistence and action flow](docs/Persistance_Actions_Flow.png)
 
-The detailed user stories describe the project's requirements in a .md and pdf format and remain relevant:
+The detailed user stories describe the project's requirements in Markdown and PDF format and remain relevant:
 
-- [User stories as Markdown](user-stories/user-stories.md)
-- [User stories as PDF](user-stories/user-stories.pdf)
+- [User stories as Markdown](docs/user-stories/user-stories.md)
+- [User stories as PDF](docs/user-stories/user-stories.pdf)
 
 </details>
