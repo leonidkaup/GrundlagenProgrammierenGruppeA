@@ -325,3 +325,18 @@ Our template followed the pattern "As a …, I want to …, so that …" and inc
 ### Pull Requests and Issues
 We used pull requests to review and approve each other's code before merging it into the main branch. Linking GitLab issues in a pull request helped us track progress and made the link visible on the issue page. For GitHub issues, adding a closing reference such as `Closes #13` automatically closes the issue when the pull request is merged.
 </details>
+
+<details>
+<summary><h2>Additional Documentation</h2></summary>
+
+The following flow diagrams represent the original planning concept and do not necessarily reflect the application's current technical state:
+
+- [Basic application flow](docs/basic_programm_flow.png)
+- [Persistence and action flow](docs/Persistance_Actions_Flow.png)
+
+The detailed user stories describe the project's requirements in a .md and pdf format and remain relevant:
+
+- [User stories as Markdown](user-stories/user-stories.md)
+- [User stories as PDF](user-stories/user-stories.pdf)
+
+</details>
