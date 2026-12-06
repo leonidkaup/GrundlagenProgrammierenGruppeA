@@ -98,7 +98,7 @@ new_film
 ```
 
 #### Rate a film
-- **What you can do:** Rate a ilm u've watched from 1-10.
+- **What you can do:** Rate a film you've watched from 1-10.
 - **How to access it:**
 ```bash
  rate_film 
